@@ -16,7 +16,8 @@ def compare_models():
     print("🔬 Comparing AI Models\n")
 
     prompt = "Explain recursion in programming in one sentence."
-    models = ["gpt-4o", "gpt-4o-mini"]
+
+    models = [os.getenv("AI_MODEL_SMALL"), os.getenv("AI_MODEL")] # check .env to use other endpoints
 
     for model_name in models:
         print(f"\n📊 Testing: {model_name}")
@@ -27,7 +28,7 @@ def compare_models():
             base_url=os.getenv("AI_ENDPOINT"),
             api_key=os.getenv("AI_API_KEY"),
         )
-
+        model.invoke("Hi") # Wake up each model in test
         start_time = time.time()
         response = model.invoke(prompt)
         duration = (time.time() - start_time) * 1000
@@ -37,9 +38,9 @@ def compare_models():
 
     print("\n✅ Comparison complete!")
     print("\n💡 Key Observations:")
-    print("   - gpt-4o is more capable and detailed")
-    print("   - gpt-4o-mini is faster and uses fewer resources")
     print("   - Choose based on your needs: speed vs. capability")
+    print(f"   - {models[1]} is the larger model, usually more capable and detailed")
+    print(f"   - {models[0]} is the smaller model, usually faster and lighter")
 
 
 if __name__ == "__main__":
