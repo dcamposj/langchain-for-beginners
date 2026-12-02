@@ -13,7 +13,9 @@ from langchain_openai import ChatOpenAI
 load_dotenv()
 
 # Models to compare
-models_to_test = ["gpt-5", "gpt-5-mini"]
+#models_to_test = ["gpt-5", "gpt-5-mini"]                       # typed directly
+models_to_test = ["llama3.2:1b", "llama3.2"]                   # typed directly
+#models_to_test = [os.getenv("AI_MODEL_SMALL"), os.getenv("AI_MODEL")]   # read from .env
 
 # Test prompt
 prompt = "Explain the difference between machine learning and deep learning."
@@ -21,7 +23,11 @@ prompt = "Explain the difference between machine learning and deep learning."
 
 def test_model(model_name: str) -> dict:
     """Test a model and return performance metrics."""
-    model = ChatOpenAI(model=model_name)
+    model = ChatOpenAI(
+        model=model_name,
+        base_url=os.getenv("AI_ENDPOINT"),
+        api_key=os.getenv("AI_API_KEY"),
+    )
     
     # Measure response time
     start_time = time.time()
